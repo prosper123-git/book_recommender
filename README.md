@@ -99,6 +99,21 @@ Run Flask in another terminal from the project root:
 python app.py
 ```
 
+## Deploying to Vercel
+
+The root `vercel.json` configures two services in one Vercel project: the Vite
+frontend in `frontend/` and the Flask API in `book_recommender/`. Requests under
+`/api/` are routed to Flask; all other requests go to the frontend.
+
+1. Push the repository to GitHub and import it as a Vercel project. Keep the
+   project root set to the repository root.
+2. Deploy. Vercel builds each service from its own directory using its local
+   package or Python dependency manifest.
+
+The backend service pins the Python version and dependencies required to load
+the checked-in `model.joblib`. For local Vercel-style development, install the
+Vercel CLI and run `vercel dev` from the repository root.
+
 ## Command-Line Recommendations
 
 Run the recommendation engine directly:

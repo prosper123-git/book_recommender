@@ -1,0 +1,501 @@
+student_id,department,level,semester
+24/0001,Computer Science,400,2
+24/0002,Nursing Science,200,1
+24/0003,Accounting,400,1
+24/0004,Nursing Science,400,2
+24/0005,Economics,400,2
+24/0006,Accounting,300,2
+24/0007,Economics,400,1
+24/0008,Computer Science,300,1
+24/0009,Accounting,100,2
+24/0010,Economics,100,2
+24/0011,Economics,200,1
+24/0012,Accounting,200,1
+24/0013,Mass Communication,300,2
+24/0014,Nursing Science,100,1
+24/0015,Economics,200,2
+24/0016,Nursing Science,200,1
+24/0017,Nursing Science,200,2
+24/0018,Computer Science,100,1
+24/0019,Nursing Science,200,2
+24/0020,Economics,100,1
+24/0021,Computer Science,400,2
+24/0022,Accounting,400,1
+24/0023,Economics,400,2
+24/0024,Computer Science,300,2
+24/0025,Computer Science,100,2
+24/0026,Nursing Science,200,2
+24/0027,Accounting,300,2
+24/0028,Economics,300,1
+24/0029,Economics,400,2
+24/0030,Nursing Science,100,1
+24/0031,Accounting,200,2
+24/0032,Economics,300,1
+24/0033,Accounting,200,2
+24/0034,Economics,400,2
+24/0035,Nursing Science,100,1
+24/0036,Mass Communication,200,2
+24/0037,Economics,200,1
+24/0038,Computer Science,300,1
+24/0039,Computer Science,200,2
+24/0040,Mass Communication,100,2
+24/0041,Economics,100,1
+24/0042,Computer Science,200,2
+24/0043,Computer Science,300,2
+24/0044,Economics,300,2
+24/0045,Accounting,400,1
+24/0046,Economics,100,2
+24/0047,Accounting,400,1
+24/0048,Mass Communication,300,1
+24/0049,Nursing Science,400,1
+24/0050,Mass Communication,300,1
+24/0051,Nursing Science,400,2
+24/0052,Computer Science,400,2
+24/0053,Computer Science,100,1
+24/0054,Computer Science,100,1
+24/0055,Accounting,400,1
+24/0056,Nursing Science,300,1
+24/0057,Computer Science,300,2
+24/0058,Economics,100,1
+24/0059,Nursing Science,100,1
+24/0060,Nursing Science,200,1
+24/0061,Accounting,100,1
+24/0062,Mass Communication,300,1
+24/0063,Accounting,100,2
+24/0064,Computer Science,200,2
+24/0065,Economics,400,2
+24/0066,Economics,400,2
+24/0067,Computer Science,300,2
+24/0068,Economics,200,1
+24/0069,Accounting,400,2
+24/0070,Accounting,400,1
+24/0071,Computer Science,100,2
+24/0072,Economics,400,2
+24/0073,Nursing Science,300,2
+24/0074,Mass Communication,400,2
+24/0075,Nursing Science,300,1
+24/0076,Accounting,300,2
+24/0077,Accounting,100,1
+24/0078,Accounting,200,2
+24/0079,Accounting,300,2
+24/0080,Mass Communication,400,2
+24/0081,Computer Science,400,1
+24/0082,Accounting,300,1
+24/0083,Economics,400,2
+24/0084,Mass Communication,100,2
+24/0085,Accounting,400,1
+24/0086,Economics,100,1
+24/0087,Accounting,300,2
+24/0088,Computer Science,300,2
+24/0089,Mass Communication,300,1
+24/0090,Computer Science,100,2
+24/0091,Mass Communication,400,1
+24/0092,Accounting,100,2
+24/0093,Accounting,400,2
+24/0094,Mass Communication,400,1
+24/0095,Economics,100,1
+24/0096,Economics,200,2
+24/0097,Accounting,300,1
+24/0098,Accounting,400,2
+24/0099,Computer Science,400,1
+24/0100,Accounting,100,1
+24/0101,Mass Communication,200,1
+24/0102,Economics,300,1
+24/0103,Economics,200,2
+24/0104,Computer Science,300,2
+24/0105,Economics,400,1
+24/0106,Economics,400,2
+24/0107,Nursing Science,100,2
+24/0108,Mass Communication,100,2
+24/0109,Nursing Science,200,2
+24/0110,Economics,200,2
+24/0111,Computer Science,300,2
+24/0112,Computer Science,100,1
+24/0113,Economics,400,2
+24/0114,Accounting,100,1
+24/0115,Nursing Science,200,2
+24/0116,Economics,100,1
+24/0117,Computer Science,400,2
+24/0118,Computer Science,100,2
+24/0119,Nursing Science,200,2
+24/0120,Mass Communication,400,1
+24/0121,Economics,300,2
+24/0122,Economics,300,1
+24/0123,Mass Communication,400,1
+24/0124,Nursing Science,400,2
+24/0125,Nursing Science,400,2
+24/0126,Computer Science,200,2
+24/0127,Mass Communication,400,1
+24/0128,Nursing Science,200,1
+24/0129,Accounting,400,2
+24/0130,Economics,200,2
+24/0131,Computer Science,200,2
+24/0132,Mass Communication,100,1
+24/0133,Computer Science,300,1
+24/0134,Nursing Science,400,2
+24/0135,Nursing Science,300,2
+24/0136,Accounting,300,1
+24/0137,Economics,100,2
+24/0138,Mass Communication,300,2
+24/0139,Computer Science,300,1
+24/0140,Economics,400,1
+24/0141,Nursing Science,200,2
+24/0142,Economics,400,2
+24/0143,Computer Science,400,1
+24/0144,Economics,300,1
+24/0145,Nursing Science,300,1
+24/0146,Economics,400,1
+24/0147,Mass Communication,400,1
+24/0148,Economics,300,2
+24/0149,Mass Communication,200,1
+24/0150,Economics,200,1
+24/0151,Nursing Science,400,2
+24/0152,Accounting,200,1
+24/0153,Accounting,400,2
+24/0154,Mass Communication,100,1
+24/0155,Mass Communication,300,1
+24/0156,Accounting,400,1
+24/0157,Nursing Science,400,1
+24/0158,Nursing Science,400,2
+24/0159,Economics,200,1
+24/0160,Mass Communication,400,2
+24/0161,Nursing Science,100,2
+24/0162,Computer Science,200,1
+24/0163,Economics,300,2
+24/0164,Economics,100,2
+24/0165,Accounting,400,2
+24/0166,Mass Communication,100,1
+24/0167,Nursing Science,400,1
+24/0168,Nursing Science,100,2
+24/0169,Economics,200,2
+24/0170,Mass Communication,400,1
+24/0171,Mass Communication,200,2
+24/0172,Mass Communication,100,2
+24/0173,Accounting,400,2
+24/0174,Nursing Science,300,2
+24/0175,Mass Communication,300,2
+24/0176,Accounting,400,2
+24/0177,Computer Science,100,1
+24/0178,Economics,300,1
+24/0179,Nursing Science,400,1
+24/0180,Nursing Science,300,2
+24/0181,Economics,400,1
+24/0182,Computer Science,100,2
+24/0183,Accounting,100,2
+24/0184,Economics,200,1
+24/0185,Accounting,300,1
+24/0186,Accounting,200,2
+24/0187,Accounting,100,1
+24/0188,Computer Science,400,1
+24/0189,Computer Science,100,2
+24/0190,Accounting,100,2
+24/0191,Mass Communication,400,1
+24/0192,Nursing Science,200,2
+24/0193,Computer Science,300,1
+24/0194,Mass Communication,100,1
+24/0195,Mass Communication,100,2
+24/0196,Nursing Science,300,2
+24/0197,Accounting,100,1
+24/0198,Mass Communication,300,2
+24/0199,Mass Communication,300,1
+24/0200,Mass Communication,300,2
+24/0201,Accounting,400,2
+24/0202,Accounting,200,1
+24/0203,Computer Science,200,2
+24/0204,Computer Science,400,1
+24/0205,Mass Communication,200,2
+24/0206,Accounting,200,1
+24/0207,Accounting,200,1
+24/0208,Nursing Science,100,2
+24/0209,Mass Communication,400,1
+24/0210,Computer Science,200,2
+24/0211,Nursing Science,400,1
+24/0212,Accounting,200,1
+24/0213,Computer Science,200,1
+24/0214,Mass Communication,400,2
+24/0215,Accounting,300,2
+24/0216,Mass Communication,400,1
+24/0217,Nursing Science,300,2
+24/0218,Nursing Science,100,2
+24/0219,Nursing Science,400,1
+24/0220,Economics,300,1
+24/0221,Mass Communication,200,1
+24/0222,Nursing Science,100,2
+24/0223,Nursing Science,400,1
+24/0224,Mass Communication,300,1
+24/0225,Nursing Science,300,2
+24/0226,Mass Communication,400,1
+24/0227,Accounting,300,2
+24/0228,Mass Communication,400,1
+24/0229,Mass Communication,300,2
+24/0230,Economics,200,1
+24/0231,Accounting,400,1
+24/0232,Economics,400,1
+24/0233,Nursing Science,100,2
+24/0234,Mass Communication,200,2
+24/0235,Accounting,400,1
+24/0236,Economics,300,1
+24/0237,Mass Communication,300,2
+24/0238,Computer Science,300,1
+24/0239,Economics,100,1
+24/0240,Accounting,400,1
+24/0241,Economics,300,2
+24/0242,Economics,100,2
+24/0243,Economics,100,1
+24/0244,Nursing Science,400,2
+24/0245,Computer Science,300,1
+24/0246,Accounting,200,2
+24/0247,Accounting,300,1
+24/0248,Accounting,200,1
+24/0249,Mass Communication,200,2
+24/0250,Accounting,300,1
+24/0251,Accounting,200,1
+24/0252,Computer Science,100,2
+24/0253,Mass Communication,100,2
+24/0254,Mass Communication,300,1
+24/0255,Economics,400,2
+24/0256,Nursing Science,100,2
+24/0257,Mass Communication,300,2
+24/0258,Mass Communication,200,1
+24/0259,Computer Science,100,2
+24/0260,Accounting,300,1
+24/0261,Mass Communication,300,2
+24/0262,Mass Communication,400,1
+24/0263,Nursing Science,200,1
+24/0264,Computer Science,200,2
+24/0265,Nursing Science,200,1
+24/0266,Mass Communication,300,1
+24/0267,Mass Communication,300,2
+24/0268,Computer Science,200,2
+24/0269,Economics,300,1
+24/0270,Economics,400,2
+24/0271,Mass Communication,300,2
+24/0272,Mass Communication,300,1
+24/0273,Nursing Science,100,1
+24/0274,Nursing Science,400,1
+24/0275,Nursing Science,100,2
+24/0276,Accounting,200,1
+24/0277,Mass Communication,200,2
+24/0278,Accounting,400,1
+24/0279,Economics,300,1
+24/0280,Mass Communication,100,1
+24/0281,Mass Communication,400,1
+24/0282,Computer Science,100,2
+24/0283,Mass Communication,300,2
+24/0284,Economics,100,2
+24/0285,Mass Communication,400,2
+24/0286,Accounting,300,2
+24/0287,Mass Communication,300,1
+24/0288,Accounting,400,1
+24/0289,Nursing Science,300,2
+24/0290,Nursing Science,100,2
+24/0291,Computer Science,200,1
+24/0292,Mass Communication,400,2
+24/0293,Nursing Science,100,2
+24/0294,Nursing Science,300,1
+24/0295,Computer Science,200,2
+24/0296,Computer Science,100,2
+24/0297,Mass Communication,400,2
+24/0298,Accounting,300,2
+24/0299,Mass Communication,400,2
+24/0300,Accounting,100,2
+24/0301,Computer Science,200,1
+24/0302,Economics,100,2
+24/0303,Mass Communication,100,2
+24/0304,Economics,300,2
+24/0305,Accounting,400,2
+24/0306,Mass Communication,100,1
+24/0307,Economics,100,2
+24/0308,Economics,200,1
+24/0309,Mass Communication,200,2
+24/0310,Economics,400,1
+24/0311,Mass Communication,400,2
+24/0312,Economics,300,2
+24/0313,Computer Science,400,1
+24/0314,Mass Communication,200,1
+24/0315,Computer Science,400,2
+24/0316,Nursing Science,100,2
+24/0317,Computer Science,400,2
+24/0318,Economics,400,2
+24/0319,Accounting,300,2
+24/0320,Computer Science,100,1
+24/0321,Computer Science,300,2
+24/0322,Computer Science,200,2
+24/0323,Accounting,400,2
+24/0324,Accounting,400,1
+24/0325,Computer Science,200,2
+24/0326,Nursing Science,300,2
+24/0327,Accounting,100,2
+24/0328,Accounting,300,1
+24/0329,Accounting,300,1
+24/0330,Mass Communication,100,2
+24/0331,Computer Science,400,2
+24/0332,Nursing Science,300,1
+24/0333,Accounting,200,1
+24/0334,Mass Communication,100,1
+24/0335,Economics,400,2
+24/0336,Economics,100,1
+24/0337,Accounting,200,1
+24/0338,Nursing Science,100,1
+24/0339,Nursing Science,100,1
+24/0340,Computer Science,300,2
+24/0341,Accounting,200,2
+24/0342,Economics,200,2
+24/0343,Computer Science,200,1
+24/0344,Nursing Science,100,1
+24/0345,Computer Science,200,2
+24/0346,Economics,200,2
+24/0347,Nursing Science,200,2
+24/0348,Mass Communication,300,2
+24/0349,Mass Communication,200,1
+24/0350,Accounting,100,1
+24/0351,Computer Science,300,2
+24/0352,Nursing Science,200,2
+24/0353,Accounting,200,2
+24/0354,Computer Science,300,2
+24/0355,Economics,200,1
+24/0356,Nursing Science,100,1
+24/0357,Computer Science,100,1
+24/0358,Nursing Science,200,1
+24/0359,Computer Science,100,2
+24/0360,Economics,300,2
+24/0361,Nursing Science,200,1
+24/0362,Mass Communication,300,2
+24/0363,Economics,100,2
+24/0364,Computer Science,200,2
+24/0365,Nursing Science,300,1
+24/0366,Economics,100,2
+24/0367,Computer Science,200,2
+24/0368,Mass Communication,400,1
+24/0369,Mass Communication,100,1
+24/0370,Computer Science,100,1
+24/0371,Mass Communication,400,1
+24/0372,Economics,400,2
+24/0373,Mass Communication,300,1
+24/0374,Accounting,100,2
+24/0375,Mass Communication,400,1
+24/0376,Accounting,200,2
+24/0377,Nursing Science,100,2
+24/0378,Economics,300,1
+24/0379,Nursing Science,400,2
+24/0380,Nursing Science,100,2
+24/0381,Mass Communication,100,1
+24/0382,Mass Communication,400,1
+24/0383,Mass Communication,400,2
+24/0384,Nursing Science,400,1
+24/0385,Economics,100,1
+24/0386,Economics,400,1
+24/0387,Accounting,400,1
+24/0388,Computer Science,100,1
+24/0389,Economics,100,2
+24/0390,Mass Communication,300,1
+24/0391,Accounting,200,2
+24/0392,Mass Communication,100,2
+24/0393,Nursing Science,200,2
+24/0394,Nursing Science,300,1
+24/0395,Mass Communication,300,1
+24/0396,Economics,400,1
+24/0397,Computer Science,300,2
+24/0398,Mass Communication,400,2
+24/0399,Economics,400,2
+24/0400,Accounting,100,2
+24/0401,Mass Communication,100,2
+24/0402,Accounting,200,1
+24/0403,Economics,400,1
+24/0404,Economics,400,2
+24/0405,Economics,200,1
+24/0406,Economics,400,2
+24/0407,Nursing Science,300,2
+24/0408,Economics,400,2
+24/0409,Nursing Science,400,1
+24/0410,Computer Science,400,1
+24/0411,Nursing Science,100,1
+24/0412,Accounting,300,2
+24/0413,Computer Science,400,1
+24/0414,Accounting,300,1
+24/0415,Mass Communication,300,1
+24/0416,Mass Communication,300,2
+24/0417,Nursing Science,200,1
+24/0418,Accounting,400,1
+24/0419,Mass Communication,100,2
+24/0420,Mass Communication,100,1
+24/0421,Mass Communication,100,2
+24/0422,Computer Science,100,2
+24/0423,Computer Science,400,1
+24/0424,Economics,100,2
+24/0425,Accounting,300,1
+24/0426,Mass Communication,200,2
+24/0427,Accounting,100,1
+24/0428,Economics,300,2
+24/0429,Nursing Science,100,1
+24/0430,Economics,400,1
+24/0431,Mass Communication,300,1
+24/0432,Nursing Science,400,1
+24/0433,Nursing Science,100,2
+24/0434,Economics,300,1
+24/0435,Mass Communication,300,1
+24/0436,Nursing Science,300,1
+24/0437,Economics,100,1
+24/0438,Economics,200,2
+24/0439,Mass Communication,200,1
+24/0440,Economics,400,2
+24/0441,Economics,200,1
+24/0442,Economics,100,2
+24/0443,Accounting,300,2
+24/0444,Computer Science,300,2
+24/0445,Accounting,100,2
+24/0446,Economics,300,1
+24/0447,Computer Science,200,2
+24/0448,Nursing Science,400,2
+24/0449,Accounting,100,2
+24/0450,Accounting,300,1
+24/0451,Accounting,100,1
+24/0452,Mass Communication,200,1
+24/0453,Economics,300,2
+24/0454,Nursing Science,300,2
+24/0455,Nursing Science,300,2
+24/0456,Nursing Science,300,2
+24/0457,Economics,100,1
+24/0458,Computer Science,200,2
+24/0459,Accounting,200,1
+24/0460,Economics,400,2
+24/0461,Accounting,100,2
+24/0462,Economics,200,2
+24/0463,Accounting,100,2
+24/0464,Economics,100,1
+24/0465,Computer Science,200,2
+24/0466,Nursing Science,400,1
+24/0467,Accounting,400,2
+24/0468,Economics,400,1
+24/0469,Computer Science,300,2
+24/0470,Computer Science,200,1
+24/0471,Nursing Science,300,2
+24/0472,Economics,300,2
+24/0473,Accounting,300,1
+24/0474,Mass Communication,100,1
+24/0475,Computer Science,100,1
+24/0476,Computer Science,200,1
+24/0477,Nursing Science,200,2
+24/0478,Economics,100,2
+24/0479,Mass Communication,100,2
+24/0480,Mass Communication,300,1
+24/0481,Mass Communication,400,1
+24/0482,Economics,400,2
+24/0483,Accounting,400,2
+24/0484,Computer Science,400,1
+24/0485,Economics,400,1
+24/0486,Mass Communication,300,2
+24/0487,Computer Science,200,2
+24/0488,Computer Science,100,2
+24/0489,Mass Communication,300,2
+24/0490,Mass Communication,400,2
+24/0491,Computer Science,100,1
+24/0492,Nursing Science,300,1
+24/0493,Computer Science,400,2
+24/0494,Accounting,300,2
+24/0495,Accounting,100,1
+24/0496,Nursing Science,200,1
+24/0497,Economics,400,2
+24/0498,Computer Science,100,1
+24/0499,Accounting,100,1
+24/0500,Computer Science,200,2

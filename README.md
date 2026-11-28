@@ -101,6 +101,8 @@ python app.py
 
 ## Deploying to Vercel
 
+**Live app:** [bookrecommender-psi.vercel.app](https://bookrecommender-psi.vercel.app)
+
 The root `vercel.json` configures two services in one Vercel project: the Vite
 frontend in `frontend/` and the Flask API in `book_recommender/`. Requests under
 `/api/` are routed to Flask; all other requests go to the frontend.

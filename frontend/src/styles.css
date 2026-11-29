@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap");
 
+/* Shared colors and the default page font. */
 :root {
   font-family: "DM Sans", sans-serif;
   color: #17251d;
@@ -11,6 +12,7 @@
 
 html { scroll-behavior: smooth; }
 
+/* Page background and default control fonts. */
 body {
   margin: 0;
   min-width: 320px;
@@ -21,6 +23,7 @@ body {
 
 button, select { font: inherit; }
 
+/* Header navigation and logo. */
 .nav {
   width: min(1180px, calc(100% - 48px));
   height: 82px;
@@ -63,6 +66,7 @@ button, select { font: inherit; }
   font-style: italic;
 }
 
+/* Main heading and the search form. */
 .hero {
   width: min(1180px, calc(100% - 48px));
   margin: auto;
@@ -171,6 +175,7 @@ button, select { font: inherit; }
 
 .primary-button:disabled { opacity: 0.7; cursor: wait; }
 
+/* Recommendation list and book cards. */
 .results {
   padding: 58px max(24px, calc((100% - 1180px) / 2)) 80px;
   background: #ece7da;
@@ -310,6 +315,7 @@ button, select { font: inherit; }
   to { background-position: -200% 0; }
 }
 
+/* Layout changes for tablets and phones. */
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;

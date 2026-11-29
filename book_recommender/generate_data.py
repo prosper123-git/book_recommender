@@ -1,14 +1,24 @@
+"""Create a small, fictional catalog and purchase history for experiments."""
+
 import random
 from pathlib import Path
 
 import pandas as pd
 
+# Use a fixed seed so the same sample data is created each time.
 random.seed(42)
-OUT = Path(__file__).parent / "data"
-OUT.mkdir(exist_ok=True)
+DATA_FOLDER = Path(__file__).parent / "data"
+DATA_FOLDER.mkdir(exist_ok=True)
 MAX_BOOKS = 100
 
-SLOTS = [(l, s) for l in (100, 200, 300, 400) for s in (1, 2)]
+# The sample catalog has two semesters for each of four academic levels.
+ACADEMIC_TERMS = [
+    (level, semester)
+    for level in (100, 200, 300, 400)
+    for semester in (1, 2)
+]
+
+# Course titles are fictional examples used to build the sample catalog.
 COURSES = {
     "Computer Science": [
         "Introduction to Computer Science", "Programming Fundamentals I",
@@ -69,105 +79,172 @@ GENERAL = [
 
 
 def build_books() -> pd.DataFrame:
-    rows, n = [], 1
-    entries = []
-    for dept, names in COURSES.items():
-        for i, name in enumerate(names):
-            level, sem = SLOTS[i // 2]
-            entries.append((dept, name, level, sem))
-    entries += [("General", name, l, s) for name, l, s in GENERAL]
+    """Create the book catalog, including some optional study guides."""
+    book_rows = []
+    next_book_number = 1
+    course_entries = []
 
-    for dept, name, level, sem in entries:
-        code_prefix = "".join(w[0] for w in dept.split()).upper() if dept != "General" else "GNS"
-        code = f"{code_prefix}{level + sem}"
-        variants = [("Core Text", False)]
+    # Assign every department course to a level and semester.
+    for department, course_names in COURSES.items():
+        for course_index, course_name in enumerate(course_names):
+            level, semester = ACADEMIC_TERMS[course_index // 2]
+            course_entries.append(
+                (department, course_name, level, semester)
+            )
+
+    # General courses can be recommended to students from any department.
+    for course_name, level, semester in GENERAL:
+        course_entries.append(("General", course_name, level, semester))
+
+    for department, course_name, level, semester in course_entries:
+        if department == "General":
+            code_prefix = "GNS"
+        else:
+            department_initials = [
+                word[0] for word in department.split()
+            ]
+            code_prefix = "".join(department_initials).upper()
+
+        course_code = f"{code_prefix}{level + semester}"
+
+        # Every course gets a core text. Some also get a study guide.
+        book_types = [("Core Text", False)]
         if random.random() < 0.4:
-            variants.append(("Study Guide", True))
-        for label, supp in variants:
-            rows.append({
-                "book_id": f"B{n:03d}",
-                "title": f"{name}: {label}",
-                "author": f"Author {n:03d}",
-                "department": dept,
+            book_types.append(("Study Guide", True))
+
+        for book_type, is_supplementary in book_types:
+            book_rows.append({
+                "book_id": f"B{next_book_number:03d}",
+                "title": f"{course_name}: {book_type}",
+                "author": f"Author {next_book_number:03d}",
+                "department": department,
                 "level": level,
-                "semester": sem,
-                "course_code": code,
-                "is_supplementary": int(supp),
+                "semester": semester,
+                "course_code": course_code,
+                "is_supplementary": int(is_supplementary),
                 "price": random.choice([3000, 3500, 4500, 5000, 6000, 7500, 9000]),
-                "description": f"{label} for {name} ({dept}, level {level}, semester {sem}).",
+                "description": (
+                    f"{book_type} for {course_name} ({department}, "
+                    f"level {level}, semester {semester})."
+                ),
             })
-            n += 1
-    books = pd.DataFrame(rows)
+            next_book_number += 1
+
+    books = pd.DataFrame(book_rows)
     if len(books) > MAX_BOOKS:
-        core = books[books.is_supplementary == 0]
+        # Keep all core texts, then add study guides fairly across departments
+        # until the catalog reaches its maximum size.
+        core_books = books[books.is_supplementary == 0]
         supplementary = books[books.is_supplementary == 1]
-        selected = []
+        selected_supplementary_indexes = []
         departments = [*COURSES, "General"]
 
-        while len(core) + len(selected) < MAX_BOOKS:
-            added = False
-            for dept in departments:
-                available = supplementary[
-                    (supplementary.department == dept)
-                    & ~supplementary.index.isin(selected)
+        while (
+            len(core_books) + len(selected_supplementary_indexes)
+            < MAX_BOOKS
+        ):
+            added_a_book = False
+            for department in departments:
+                available_books = supplementary[
+                    (supplementary.department == department)
+                    & ~supplementary.index.isin(
+                        selected_supplementary_indexes
+                    )
                 ]
-                if not available.empty:
-                    selected.append(available.index[0])
-                    added = True
-                    if len(core) + len(selected) == MAX_BOOKS:
+                if not available_books.empty:
+                    selected_supplementary_indexes.append(
+                        available_books.index[0]
+                    )
+                    added_a_book = True
+                    if (
+                        len(core_books)
+                        + len(selected_supplementary_indexes)
+                        == MAX_BOOKS
+                    ):
                         break
-            if not added:
+            if not added_a_book:
                 break
 
-        books = books.loc[sorted([*core.index, *selected])].reset_index(drop=True)
+        selected_indexes = [
+            *core_books.index,
+            *selected_supplementary_indexes,
+        ]
+        books = books.loc[sorted(selected_indexes)].reset_index(drop=True)
         books["book_id"] = [f"B{i:03d}" for i in range(1, len(books) + 1)]
         books["author"] = [f"Author {i:03d}" for i in range(1, len(books) + 1)]
     return books
 
 
-def p_buy(student, book, pop) -> float:
-    same_dept = book.department == student["department"]
-    general = book.department == "General"
-    if not (same_dept or general):
+def purchase_probability(student, book, popularity) -> float:
+    """Estimate a fictional chance that a student buys a particular book."""
+    is_same_department = book.department == student["department"]
+    is_general_course = book.department == "General"
+
+    if not (is_same_department or is_general_course):
         return 0.008
-    gap = ((student["level"] - book.level) // 100) * 2 + (student["semester"] - book.semester)
-    if gap < 0:
-        p = 0.03
-    elif gap == 0:
-        p = 0.70
-    elif gap <= 2:
-        p = 0.10
+
+    term_gap = (
+        ((student["level"] - book.level) // 100) * 2
+        + student["semester"]
+        - book.semester
+    )
+
+    if term_gap < 0:
+        chance = 0.03
+    elif term_gap == 0:
+        chance = 0.70
+    elif term_gap <= 2:
+        chance = 0.10
     else:
-        p = 0.03
-    if general:
-        p *= 0.7
+        chance = 0.03
+
+    if is_general_course:
+        chance *= 0.7
     if book.is_supplementary:
-        p *= 0.45
-    return min(p * pop, 0.95)
+        chance *= 0.45
+
+    return min(chance * popularity, 0.95)
 
 
 def main(n_students: int = 500):
+    """Create the catalog, fictional students, and their simulated purchases."""
     books = build_books()
-    pop = {b: random.uniform(0.7, 1.3) for b in books.book_id}
+    popularity_by_book_id = {
+        book_id: random.uniform(0.7, 1.3)
+        for book_id in books.book_id
+    }
 
-    depts = list(COURSES)
+    departments = list(COURSES)
+    # Give every sample student a department, level, and semester.
     students = pd.DataFrame({
         "student_id": [f"24/{i:04d}" for i in range(1, n_students + 1)],
-        "department": [random.choice(depts) for _ in range(n_students)],
+        "department": [
+            random.choice(departments) for _ in range(n_students)
+        ],
         "level": [random.choice([100, 200, 300, 400]) for _ in range(n_students)],
         "semester": [random.choice([1, 2]) for _ in range(n_students)],
     })
 
+    # Simulate each student's purchase of each book.
     purchases = []
-    for s in students.to_dict("records"):
-        for b in books.itertuples():
-            if random.random() < p_buy(s, b, pop[b.book_id]):
-                purchases.append({"student_id": s["student_id"], "book_id": b.book_id})
+    for student in students.to_dict("records"):
+        for book in books.itertuples():
+            chance_of_purchase = purchase_probability(
+                student,
+                book,
+                popularity_by_book_id[book.book_id],
+            )
+            if random.random() < chance_of_purchase:
+                purchases.append({
+                    "student_id": student["student_id"],
+                    "book_id": book.book_id,
+                })
     purchases = pd.DataFrame(purchases)
 
-    books.to_csv(OUT / "books.csv", index=False)
-    students.to_csv(OUT / "students.csv", index=False)
-    purchases.to_csv(OUT / "purchases.csv", index=False)
+    # Save the three tables as CSV files for training and app use.
+    books.to_csv(DATA_FOLDER / "books.csv", index=False)
+    students.to_csv(DATA_FOLDER / "students.csv", index=False)
+    purchases.to_csv(DATA_FOLDER / "purchases.csv", index=False)
     print(f"books={len(books)} students={len(students)} purchases={len(purchases)}")
 
 

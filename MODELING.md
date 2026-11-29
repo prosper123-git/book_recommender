@@ -1,278 +1,128 @@
-# Modeling and Recommendation Logic
+# How the Recommendation Model Works
 
-This project uses a two-stage recommendation process:
+This note explains the model in plain language. The project follows this path:
 
-1. Filter the catalog to a smaller set of relevant books.
-2. Rank those candidates with a machine-learning model.
+**student choices → suitable books → book details → model scores → ranked list**
 
-The recommendation model is designed for tabular student and purchase data rather than text similarity.
+## The data
 
-## Data
+The model uses three CSV files in `book_recommender/data/`:
 
-The system uses three CSV files:
+- `books.csv`: details about each book.
+- `students.csv`: each student's department, level, and semester.
+- `purchases.csv`: which books each student bought.
 
-- `books.csv` contains the book catalog.
-- `students.csv` contains one row per student.
-- `purchases.csv` contains student-book purchase relationships.
+The included data is generated for practice. It does not describe real students
+or real purchase behavior.
 
-### Student fields
+## Step 1: Find suitable books
 
-- `student_id`: unique student identifier
-- `department`: student's academic department
-- `level`: academic level, such as 100 or 300
-- `semester`: academic semester, normally 1 or 2
+The recommender first removes books that do not fit the student's choices.
+Books are kept if they belong to the student's department or are general
+university books. Books from a later academic term are removed.
 
-### Book fields
+The code converts a level and semester into a term number so it can compare
+terms. For example:
 
-- `book_id`: unique book identifier
-- `title`: title of the book
-- `department`: department that uses the book
-- `level`: academic level for the book
-- `semester`: semester for the book
-- `course_code`: associated course code
-- `is_supplementary`: whether the book is a supplementary study guide
-- `price`: book price
+| Academic term | Term number |
+| --- | ---: |
+| 100 level, semester 1 | 1 |
+| 100 level, semester 2 | 2 |
+| 200 level, semester 1 | 3 |
+| 300 level, semester 1 | 5 |
 
-In `is_supplementary`, `0` means a core text and `1` means a supplementary study guide.
+Earlier-term books remain eligible. The project assumes they might still be
+useful to the student.
 
-## Stage 1: Candidate Filtering
+## Step 2: Describe each book with numbers
 
-The candidate stage removes books that are unlikely to fit the student's current academic position.
+The model cannot work directly with a book title or a student's choices. The
+code makes a row of numeric details, called **features**, for every possible
+student-book pair:
 
-A candidate must meet all of these rules:
-
-- The book is assigned to the student's department.
-- The book is marked as `General`.
-- The book's academic position is not ahead of the student's current position.
-
-General books are included because they may apply across multiple departments.
-
-Academic terms are converted to an ordered index:
-
-| Level | Semester | Term index |
-| --- | --- | --- |
-| 100 | 1 | 1 |
-| 100 | 2 | 2 |
-| 200 | 1 | 3 |
-| 200 | 2 | 4 |
-| 300 | 1 | 5 |
-| 300 | 2 | 6 |
-| 400 | 1 | 7 |
-| 400 | 2 | 8 |
-
-The formula is:
-
-```text
-term_index = ((level / 100) - 1) * 2 + semester
-```
-
-For integer levels, this means:
-
-```text
-term_index = ((level // 100) - 1) * 2 + semester
-```
-
-This stage may include earlier-term books so that students can find carry-over or resit materials.
-
-## Stage 2: Candidate Ranking
-
-A HistGradientBoostingClassifier ranks the candidates remaining after stage 1.
-
-The model predicts whether a student is likely to purchase a candidate book. It uses the following features.
-
-| Feature | Meaning |
+| Feature | Plain meaning |
 | --- | --- |
-| `same_dept` | 1 when the book belongs to the student's department |
-| `is_general` | 1 when the book is a general university text |
-| `term_gap` | Difference between the student's term and the book's term |
-| `exact_term` | 1 when the book is from the student's exact term |
-| `is_supplementary` | 1 for a supplementary guide |
-| `price` | Book price |
-| `book_rate` | Fraction of students who purchased this book |
-| `peer_rate` | Fraction of students in the same department, level, and semester who purchased this book |
+| `same_dept` | Is this book for the student's department? |
+| `is_general` | Is it a general university book? |
+| `term_gap` | How far is the book's term from the student's term? |
+| `exact_term` | Is this book from the student's exact term? |
+| `is_supplementary` | Is it a study guide instead of a core text? |
+| `price` | How much does it cost? |
+| `book_rate` | What share of all students bought it? |
+| `peer_rate` | What share of similar students bought it? |
 
-### Purchase rates
+For this project, “similar students” means students in the same department,
+level, and semester.
 
-The overall book purchase rate is calculated as:
+## Step 3: Teach the model from purchase examples
 
-```text
-book_rate = purchases of the book / number of students
-```
+For each suitable student-book pair, the training code adds a label:
 
-The peer purchase rate is calculated as:
+- `1` means the student bought the book.
+- `0` means the student did not buy it.
 
-```text
-peer_rate = purchases by students in the matching group / number of students in the matching group
-```
+The model looks for patterns between the features and these labels. For example,
+it might learn that books from the student's current term or books popular with
+similar students are more likely to be purchased.
 
-The matching group consists of students with the same department, level, and semester.
+The project uses a scikit-learn
+`HistGradientBoostingClassifier`. You can think of it as a model that combines
+many small decision steps to make a score.
 
-During training, the current student's purchase is removed from the relevant counts. This leave-one-out calculation prevents the model from using the row's own label as an obvious feature.
+When calculating popularity during training, the code removes the current
+student's own purchase from the counts. This helps prevent the model from seeing
+the answer inside its input features.
 
-## Training Labels
+## Step 4: Check the model
 
-For a student and candidate book pair:
+The training program shuffles the students and sets aside 20% for testing. The
+other 80% are used to teach the model. The same student is not placed in both
+groups.
 
-- `label = 1` if the student purchased the book.
-- `label = 0` if the student did not purchase the book.
+The program compares the model with a simple rule-based score. For each test
+student, it checks the top five books:
 
-The model therefore learns from one student-book row for every candidate generated for each student.
+- **Precision@5:** how many of the five suggestions were purchased, on average.
+- **Recall@5:** how many of the student's purchases appeared among the five
+  suggestions, on average.
+- **Hit rate@5:** how often at least one purchased book appeared in the five.
 
-## Training and Evaluation
+These scores measure how well the model matches the example purchase data.
+Because that data is generated, the scores should not be treated as proof of
+real-world performance.
 
-The training data is split by student, not by individual student-book row:
+After checking the model, the program trains it again using all students and
+saves it to `book_recommender/model.joblib`.
 
-- 80% of students are used for training.
-- 20% of students are held out for testing.
+## Step 5: Make recommendations
 
-Splitting by student ensures that the test set contains students the model has not encountered during training.
+When the website asks for recommendations, the backend:
 
-Purchase statistics for training are calculated only from the training students. Their test-set purchases are not used when computing feature rates.
+1. Loads the saved model and book catalog.
+2. Finds books suitable for the selected department and term.
+3. Makes the eight features for each book.
+4. Asks the model for a purchase-likelihood score.
+5. Sorts the books from highest score to lowest.
+6. Returns the requested number of books.
 
-The model is configured with:
+The website shows the score as a percentage. For example, `0.80` is displayed
+as `80% match`. It is a model score based on the training data, not a guarantee
+or a personalized promise.
 
-- `max_depth = 4`
-- `learning_rate = 0.1`
-- `max_iter = 200`
-- `random_state = 0`
+## Where to look in the code
 
-### Baseline
+- `book_recommender/core.py`: term comparison, book filtering, and features.
+- `book_recommender/train.py`: training examples, model training, and evaluation.
+- `book_recommender/recommend.py`: ranking books for a website request.
+- `book_recommender/api.py`: the routes used by the website.
+- `frontend/src/main.jsx`: the form and recommendation cards.
 
-A rule-only baseline is included for comparison. It favors:
+## Limitations
 
-- Books from the student's current term
-- Then more recent earlier-term books
-- Core texts over supplementary guides
-
-### Metrics
-
-For each held-out student, the top five recommendations are evaluated using:
-
-- `precision@5`: purchased books in the top five divided by five
-- `recall@5`: purchased books in the top five divided by all purchased books
-- `hit_rate@5`: 1 if at least one purchased book appears in the top five
-
-After evaluation, the model is retrained on all available students and saved to `book_recommender/model.joblib`.
-
-## Request Exclusions
-
-The API accepts an optional `exclude` list of book IDs. Excluded books are removed from the candidate set before ranking.
-
-This is useful when a student already owns a book and should not receive it again.
-
-## Result Count
-
-The API accepts a value called `k`, then limits it to the range 1–20:
-
-```text
-k = minimum(maximum(requested_k, 1), 20)
-```
-
-The frontend currently offers 3, 5, 8, or 10 results.
-
-## Frontend Process
-
-The frontend is a React application built with Vite. It collects the user's academic choices and displays the ranked books returned by the Flask API.
-
-### Loading catalog options
-
-When the application loads, React sends:
-
-```text
-GET /api/options
-```
-
-The response contains the available departments, academic levels, and semesters. React stores these values in the `options` state and selects the first department, level, and semester as the initial form values.
-
-### Managing form state
-
-The frontend keeps the user's selections in separate React state variables:
-
-- `department`
-- `level`
-- `semester`
-- `count`
-
-Selecting a dropdown option updates the corresponding state value. The result-count dropdown offers 3, 5, 8, or 10 books.
-
-Other state variables control the interface:
-
-- `books` stores the returned recommendations.
-- `loading` indicates that a request is in progress.
-- `error` stores a catalog or recommendation error.
-- `searched` records whether the user has submitted the form.
-
-### Submitting a recommendation request
-
-When the form is submitted, the frontend sends:
-
-```text
-POST /api/recommendations
-Content-Type: application/json
-```
-
-The request body contains:
-
-```json
-{
-  "department": "Computer Science",
-  "level": 300,
-  "semester": 1,
-  "k": 5
-}
-```
-
-The frontend does not currently send an `exclude` list. The backend supports this optional field for students or API callers that need to omit books already owned.
-
-### Loading, success, and error states
-
-Before sending the request, the frontend clears the previous error and sets `loading` to true. While loading, the results section displays placeholder skeleton cards.
-
-On success, the returned recommendations are stored in `books`, and the loading state is cleared.
-
-On failure, the frontend:
-
-- Uses an error message returned by the API or a default request message.
-- Stores the message in `error`.
-- Clears any previous recommendations.
-
-The interface displays the error and does not show stale results.
-
-### Rendering recommendations
-
-Each recommendation is displayed as a card containing:
-
-- Ranking position
-- Model match percentage
-- Book title
-- Course code
-- Price
-
-The match percentage is calculated in React with:
-
-```javascript
-Math.round(book.score * 100)
-```
-
-For example, a model score of `0.804091` is displayed as 80% match. This is a display conversion of the purchase probability returned by the model.
-
-If a successful search returns no books, the frontend displays a no-results message.
-
-## Synthetic Data
-
-`generate_data.py` creates simulated catalog, student, and purchase data. Purchase probabilities favor:
-
-- The student's current term
-- More recent earlier terms
-- Books from the student's department or the General category
-- Core texts more than supplementary guides
-
-The synthetic data demonstrates the recommendation pipeline, but it should not be treated as evidence of real-world model quality.
-
-## Important Limitations
-
-- The model currently recommends only books that are from the student's department or marked General.
-- Future-term books are excluded.
-- Cold-start behavior is limited because ranking depends on purchase statistics.
-- Synthetic purchase patterns can make model performance misleading.
-- Real data should be cleaned and retrained before production use.
+- The model only considers the department, term, book information, and purchase
+  counts included in the data.
+- Books from future terms are excluded.
+- The generated purchase data is fictional, so recommendations are for learning
+  and demonstration.
+- Real use would require suitable, carefully prepared real data and new model
+  evaluation.

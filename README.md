@@ -1,188 +1,103 @@
 # CourseShelf Book Recommender
 
-CourseShelf is a full-stack book recommendation app for university course materials. It uses a rule-based stage to select relevant books for a department and academic term, then ranks candidates with a trained machine-learning model.
+CourseShelf is a small website that suggests course books based on a student's
+department, level, and semester.
 
-The React frontend is served by Flask from `frontend/dist`. The Flask API provides catalog options and ranked recommendations.
+## How it works
 
-## Features
+1. The website asks the student for their department and academic term.
+2. Flask removes books that do not fit those choices.
+3. The model gives each remaining book a score.
+4. The website displays the highest-scoring books first.
 
-- Filter books by department, academic level, semester, and result count
-- Rank department-specific and general university books
-- Exclude books from a recommendation request
-- Compare the machine-learning ranker against a rules-only baseline
-- Generate synthetic catalog and purchase data for local experiments
+The score is an estimate based on the sample purchase data. It is not a promise
+that a student will buy a particular book.
 
-## Tech Stack
+## Project map
 
-- **Frontend:** React, Vite
-- **Backend:** Flask, Flask-CORS
-- **ML/data:** pandas, NumPy, scikit-learn, joblib
+Start with these files:
 
-## Project Structure
+| File | What it does |
+| --- | --- |
+| `frontend/src/main.jsx` | Shows the website and sends the student's choices |
+| `app.py` | Starts Flask and serves the built website |
+| `book_recommender/api.py` | Receives website requests and returns data |
+| `book_recommender/core.py` | Filters books and prepares information for the model |
+| `book_recommender/recommend.py` | Uses the saved model to rank books |
+| `book_recommender/train.py` | Trains and checks the recommendation model |
+| `book_recommender/generate_data.py` | Creates fictional example data |
+| `book_recommender/data/` | Stores the book, student, and purchase CSV files |
 
-```text
-book_recommender/
-├── app.py                         # Flask API and static frontend server
-├── requirements.txt               # Python dependencies
-├── book_recommender/
-│   ├── core.py                    # Candidate filtering and feature engineering
-│   ├── recommend.py               # Recommendation logic and CLI
-│   ├── train.py                   # Model training and evaluation
-│   ├── generate_data.py           # Synthetic data generator
-│   ├── model.joblib               # Trained recommendation model
-│   └── data/
-│       ├── books.csv
-│       ├── students.csv
-│       └── purchases.csv
-└── frontend/
-    ├── src/main.jsx               # React application
-    ├── src/styles.css
-    └── package.json
-```
+For a detailed, beginner-level explanation of the model, read
+[MODELING.md](MODELING.md).
 
-## Prerequisites
+## Run the website on Windows
 
-- Python 3.10 or newer
-- Node.js and npm
+You need Python 3.12 and Node.js installed.
 
-## Installation
+### 1. Install Python packages
 
-Create and activate a virtual environment from the project root:
+Run these commands from the project folder:
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-```
-
-Install the backend dependencies:
-
-```powershell
 pip install -r requirements.txt
 ```
 
-Install the frontend dependencies:
+### 2. Build the website
 
 ```powershell
 cd frontend
 npm install
-cd ..
-```
-
-## Running the Application
-
-Build the React frontend:
-
-```powershell
-cd frontend
 npm run build
 cd ..
 ```
 
-Start Flask:
+### 3. Start the app
 
 ```powershell
 python app.py
 ```
 
-Open `http://localhost:5000`.
+Open `http://localhost:5000` in a browser.
 
-For frontend development, run Vite in one terminal:
+## Train the model again
 
-```powershell
-cd frontend
-npm run dev
-```
-
-Run Flask in another terminal from the project root:
+The project includes sample CSV data and a saved model. To recreate them, run
+these commands from the project folder:
 
 ```powershell
-python app.py
+python book_recommender/generate_data.py
+python book_recommender/train.py
 ```
 
-## Deploying to Vercel
+The first command creates fictional books, students, and purchases. The second
+command trains the model, prints a few evaluation scores, and saves
+`book_recommender/model.joblib`.
 
-**Live app:** [bookrecommender-psi.vercel.app](https://bookrecommender-psi.vercel.app)
+## API routes
 
-The root `vercel.json` configures two services in one Vercel project: the Vite
-frontend in `frontend/` and the Flask API in `book_recommender/`. Requests under
-`/api/` are routed to Flask; all other requests go to the frontend.
+- `GET /api/options` returns the departments, levels, and semesters for the
+  website's dropdowns.
+- `POST /api/recommendations` accepts a department, level, semester, and number
+  of books to return.
 
-1. Push the repository to GitHub and import it as a Vercel project. Keep the
-   project root set to the repository root.
-2. Deploy. Vercel builds each service from its own directory using its local
-   package or Python dependency manifest.
-
-The backend service pins the Python version and dependencies required to load
-the checked-in `model.joblib`. For local Vercel-style development, install the
-Vercel CLI and run `vercel dev` from the repository root.
-
-## Command-Line Recommendations
-
-Run the recommendation engine directly:
-
-```powershell
-python book_recommender/recommend.py "Computer Science" 300 1
-```
-
-Arguments are:
-
-1. Department
-2. Academic level, such as `100`, `200`, `300`, or `400`
-3. Semester, `1` or `2`
-
-## API
-
-### Get catalog options
-
-```text
-GET /api/options
-```
-
-Example response:
-
-```json
-{
-  "departments": ["Accounting", "Computer Science"],
-  "levels": [100, 200, 300, 400],
-  "semesters": [1, 2]
-}
-```
-
-### Get recommendations
-
-```text
-POST /api/recommendations
-Content-Type: application/json
-```
-
-Example body:
+Example request:
 
 ```json
 {
   "department": "Computer Science",
   "level": 300,
   "semester": 1,
-  "k": 5,
-  "exclude": ["B001"]
+  "k": 5
 }
 ```
 
-The API returns the ranked books and the number of results.
+The API also accepts an optional `exclude` list of book IDs.
 
-## Training the Model
+## Important note about the data
 
-Generate the synthetic datasets:
-
-```powershell
-python book_recommender/generate_data.py
-```
-
-Train and evaluate the ranking model:
-
-```powershell
-python book_recommender/train.py
-```
-
-Training writes `book_recommender/model.joblib`. It uses an 80/20 student split, compares the model with a rules-only baseline, and then refits on all students for the saved model.
-
-The generated data is synthetic; replace it with real student, catalog, and purchase data before using the system as a production recommender.
+The included purchase history is computer-generated example data. It is useful
+for learning how the project works, but its results do not prove that the model
+will make good recommendations for real students.
